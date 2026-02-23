@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMASIVOS - Portal BI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --color-fondo-principal: #f45b69;   /* Fondo de la pantalla de login (body al inicio) */
+          --color-fondo-tableros: #f6e8ea;    /* Fondo de la pantalla del menú de tableros (cuando ya entraste) */
+          --color-fondo-boton: #f45b69;       /* Fondo de los botones del login ("Ingresar") */
+          --color-hover-boton: #d63f4d;       /* Color de hover en los botones del login */
+          --color-login-bg: #ffffff;          /* Fondo del cuadro (card) de login */
+          --color-login-text: #111111;        /* Texto dentro del cuadro de login */
+          --color-onda-1: rgba(69, 105, 144, 0.15); /* Primera onda animada detrás del login */
+          --color-onda-2: rgba(2, 128, 144, 0.2);   /* Segunda onda animada detrás del login */
+          --color-card-bg: #2b2b2b;           /* Fondo de cada card (botón) de los tableros */
+          --color-card-text: #ffffff;         /* Texto dentro de las cards de tableros */
+          --color-acento: #ffb400;            /* Color acento: ícono animado de la card y texto "Ir al Tablero" */
+          --font-main: 'Poppins', sans-serif; /* Tipografía principal usada en todo el portal */
+        }
+
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          background-color: var(--color-fondo-principal);
+          font-family: var(--font-main);
+          height: 100vh;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .login {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 400px;
+          padding: 40px 30px 30px;
+          background-color: var(--color-login-bg);
+          border-radius: 12px;
+          box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), 0 10px 20px rgba(0, 0, 0, 0.2);
+          transform: translate(-50%, -50%);
+          transition: transform 300ms ease, box-shadow 300ms ease;
+          overflow: hidden;
+          z-index: 10;
+          color: var(--color-login-text);
+          animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        .login::before,
+        .login::after {
+          content: "";
+          position: absolute;
+          width: 600px;
+          height: 600px;
+          border-top-left-radius: 40%;
+          border-top-right-radius: 45%;
+          border-bottom-left-radius: 35%;
+          border-bottom-right-radius: 40%;
+          z-index: -1;
+        }
+
+        /* Olas por defecto (sin logo) */
+        .login::before {
+          left: 40%;
+          bottom: -130%;
+          background-color: var(--color-onda-1);
+          animation: waves 6s linear infinite;
+        }
+        .login::after {
+          left: 35%;
+          bottom: -125%;
+          background-color: var(--color-onda-2);
+          animation: waves 7s linear infinite;
+        }
+
+        /* Olas si hay logo */
+        .login.has-logo::before { bottom: -65%; }
+        .login.has-logo::after  { bottom: -60%; }
+
+        .logo-container {
+          text-align: center;
+          margin-top: 1rem;
+        }
+        .logo {
+          max-width: 100px;
+          height: auto;
+        }
+
+        @keyframes waves {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        @keyframes floatPulse {
+          0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+          50% { transform: translate(-50%, -50%) translateY(-5px); }
+        }
+
+        .login > input {
+          display: block;
+          width: 100%;
+          margin: 15px 0;
+          padding: 10px;
+          font-size: 16px;
+          border-radius: 5px;
+          border: none;
+          background: white;
+          font-family: var(--font-main);
+        }
+
+        .login > button {
+          display: inline-block;
+          width: 100%;
+          margin-top: 10px;
+          padding: 10px 0;
+          font-size: 16px;
+          text-transform: uppercase;
+          font-family: var(--font-main);
+          color: #fff;
+          background-color: var(--color-fondo-boton);
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+          transition: background-color 300ms;
+        }
+
+        .login > button:hover {
+          background-color: var(--color-hover-boton);
+        }
+
+        .error {
+          background: rgba(255, 0, 0, 0.2);
+          color: red;
+          padding: 8px;
+          margin-bottom: 10px;
+          border-radius: 5px;
+          font-size: 14px;
+          text-align: center;
+        }
+        .logo-container {
+          text-align: center;
+          margin-top: 1rem;
+        }
+
+        .logo {
+          max-width: 150px;
+          height: auto;
+        }
+
+
+       /* MENÚ DE TABLEROS: fondo independiente y full screen */
+        #tablerosContainer{
+          display: none;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          min-height: 100vh;
+
+          /* Fondo independiente */
+          background: var(--color-fondo-tableros);
+
+          /* Para que no “empuje” el login y permita scroll si hay muchas cards */
+          position: fixed; inset: 0;
+          overflow: auto;
+          padding: 32px 16px;
+          box-sizing: border-box;
+          gap: 16px;               /* espacio uniforme entre cards */
+        }
+
+        /* MENÚ DE TABLEROS (cards con proporción del index viejo) */
+        .card{
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          /* Igual al viejo: 20% con mínimos y máximos */
+          flex: 0 1 20%;
+          min-width: 8em;     /* ~128px */
+          max-width: 14em;    /* ~224px */
+
+          height: 300px;
+          padding: 2em;
+          margin: 1em;        /* como el viejo, para que respiren por fila */
+
+          background-color: var(--color-card-bg);
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.5);
+          transition: transform .2s ease, box-shadow .2s ease;
+          color: var(--color-card-text);
+          font-family: var(--font-main);
+        }
+
+        .card:hover{
+          transform: scale(0.97);
+          box-shadow: 0 6px 18px rgba(0,0,0,.5);
+        }
+
+        .card svg{
+          width: 3em;
+          height: 3em;
+          fill: var(--color-acento);
+          animation: barAnimation 2s infinite;
+          flex: 0 0 auto;
+        }
+
+        /* Título: mantenemos clamp para que no deforme la altura */
+        .card h1{
+          font-weight: 500;
+          font-size: 1.5em;      /* como el viejo */
+          margin-top: 2em;
+          margin-bottom: .6em;
+          line-height: 1.2;
+
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          overflow: hidden;
+          min-height: 2.6em;
+        }
+
+        .card p{
+          margin-bottom: 3em;
+          margin-top: 0;
+        }
+
+        .card .calculate{
+          color: var(--color-acento);
+          border-top: #444 solid 0.05em;
+          padding-top: 1em;
+        }
+
+
+
+        @keyframes barAnimation {
+          0%, 100% { transform: scaleY(1); }
+          50%      { transform: scaleY(0.5); }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Login -->
+<form class="login floatPulse" onsubmit="handleLogin(event)">
+    <h2>GMASIVOS - Portal BI</h2>
+    <div id="errorContainer" class="error" style="display: none;"></div>
+    <input type="text" id="username" placeholder="Usuario" required>
+    <input type="password" id="password" placeholder="Contraseña" required>
+    <button type="submit">Ingresar</button>
+
+    <!-- Logo opcional (vacío por defecto) -->
+    <div class="logo-container" id="logoContainer"></div>
+</form>
+
+
+
+<!-- Menú de Tableros -->
+<div id="tablerosContainer"></div>
+
+<script>
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorBox = document.getElementById("errorContainer");
+      errorBox.style.display = 'none';
+
+      google.script.run
+        .withSuccessHandler(function(response) {
+          if (response && response.length > 0) {
+            document.querySelector('.login').style.display = 'none';
+            renderTableros(response);
+          } else {
+            errorBox.innerText = "Usuario o contraseña inválidos.";
+            errorBox.style.display = 'block';
+          }
+        })
+        .validateLogin(username, password);
+    }
+
+    function renderTableros(response) {
+      const container = document.getElementById('tablerosContainer');
+      container.style.display = 'flex';
+      container.innerHTML = '';
+
+      response.forEach(function(tablero) {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+          <svg viewBox="0 0 41.5 41.5" xmlns="http://www.w3.org/2000/svg">
+            <g><path d="M0.5,12.6h8.7V41H0.5V12.6z M16.7,0.5h8.1V41h-8.1V0.5z M32.9,23.7H41V41h-8.1V23.7z"/></g>
+          </svg>
+          <h1>${escapeHtml(tablero.nombre)}</h1>
+          <p class="calculate">Ir al Tablero</p>
+        `;
+
+        card.onclick = function() {
+          // NUEVO: si el servidor dio un openUrl (ticket), usamos eso SIEMPRE.
+          if (tablero.openUrl) {
+            window.open(tablero.openUrl, '_blank');
+            return;
+          }
+          // --- Fallbacks (tu comportamiento actual) ---
+          if (tablero.tokenParts) {
+            abrirTableroConToken(tablero.iframeHtml, tablero.tokenParts, tablero.nombre);
+          } else if ((tablero.iframeHtml || '').includes('docs.google.com/forms')) {
+            abrirFormularioEnNuevaPestaña(tablero.iframeHtml.match(/src="([^"]+)"/)[1], tablero.nombre);
+          } else if ((tablero.iframeHtml || '').includes('<html>')) {
+            abrirTableroHTML(tablero.iframeHtml, tablero.nombre);
+          } else {
+            abrirTablero(tablero.iframeHtml, tablero.nombre);
+          }
+        };
+
+        container.appendChild(card);
+      });
+    }
+
+    // ==== helpers existentes (sin cambios, por compatibilidad) ====
+    function abrirFormularioEnNuevaPestaña(url, nombre) {
+      const newWindow = window.open(url, '_blank');
+      if (newWindow) newWindow.document.title = nombre;
+    }
+
+    function abrirTablero(iframeHtml, nombre) {
+      const win = window.open();
+      if (!win) return;
+      win.document.open();
+      win.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head><meta charset="UTF-8"><title>${escapeHtml(nombre)}</title>
+        <style>html,body{margin:0;padding:0;width:100%;height:100%;background:#080710;display:flex;align-items:center;justify-content:center;}iframe{width:100%;height:100%;border:none;}</style>
+        </head>
+        <body>${iframeHtml}</body></html>`);
+      win.document.close();
+    }
+
+    function abrirTableroHTML(htmlContent, nombre) {
+      const win = window.open();
+      if (!win) return;
+      win.document.open();
+      win.document.write(htmlContent);
+      win.document.title = nombre;
+      win.document.close();
+    }
+
+    function abrirTableroConToken(iframeHtml, tokenParts, nombre) {
+      const token = tokenParts.join('');
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(iframeHtml, 'text/html');
+      const iframe = doc.querySelector('iframe');
+      if (iframe) iframe.src += '&access_token=' + token;
+
+      const win = window.open();
+      if (!win) return;
+      win.document.open();
+      win.document.write(`
+        <!DOCTYPE html>
+        <html><head><meta charset="UTF-8"><title>${escapeHtml(nombre)}</title>
+        <style>html,body{margin:0;padding:0;width:100%;height:100%;background:#080710;display:flex;align-items:center;justify-content:center;}iframe{width:100%;height:100%;border:none;}</style>
+        </head><body>${doc.body.innerHTML}</body></html>`);
+      win.document.close();
+    }
+
+    function escapeHtml(s){
+      return (s||'').toString()
+        .replaceAll('&','&amp;').replaceAll('<','&lt;')
+        .replaceAll('>','&gt;').replaceAll('"','&quot;')
+        .replaceAll("'",'&#39;');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 👇 Cambia solo esta variable. Si la dejas "", no habrá logo.
+      const LOGO_URL = "https://iili.io/K2OspyJ.png";
+
+      const loginForm = document.querySelector(".login");
+      const logoContainer = document.getElementById("logoContainer");
+
+      if (LOGO_URL && LOGO_URL.trim() !== "") {
+        const img = document.createElement("img");
+        img.className = "logo";
+        img.alt = "Logo";
+        // Si falla la carga, ocultamos el contenedor y quitamos has-logo
+        img.onerror = () => {
+          logoContainer.style.display = "none";
+          loginForm.classList.remove("has-logo");
+        };
+        img.onload = () => {
+          // Solo cuando cargó bien, activamos el modo con logo (sube olas)
+          loginForm.classList.add("has-logo");
+        };
+        img.src = LOGO_URL;   // 👉 se asigna al final para que onload/onerror ya estén listos
+        logoContainer.appendChild(img);
+        logoContainer.style.display = "block";
+      } else {
+        // Sin logo: no hay img, no hay error visual ni espacio
+        logoContainer.style.display = "none";
+        loginForm.classList.remove("has-logo");
+      }
+    });
+</script>
+</body>
+</html>

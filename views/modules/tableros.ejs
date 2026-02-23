@@ -1,0 +1,71 @@
+<!-- views/modules/tableros.ejs -->
+<div class="tableros-container">
+  <% if (!tableros || tableros.length === 0) { %>
+    <p>No hay tableros asignados para esta empresa.</p>
+  <% } else { %>
+    <% tableros.forEach((tablero) => { %>
+      <div class="card-tablero"
+           role="button"
+           tabindex="0"
+           data-tipo="<%= tablero.tipo %>"
+           data-nombre="<%= tablero.nombre %>"
+           onclick="handleTableroClick(this)"
+           onkeydown="if(event.key==='Enter' || event.key===' ') { handleTableroClick(this); event.preventDefault(); }">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41.5 41.5" aria-hidden="true" focusable="false">
+          <path d="M0.5,12.6h8.7V41H0.5V12.6z M16.7,0.5h8.1V41h-8.1V0.5z M32.9,23.7H41V41h-8.1V23.7z"/>
+        </svg>
+        <h3><%= tablero.nombre %></h3>
+      </div>
+    <% }); %>
+  <% } %>
+</div>
+
+<noscript>
+  <p style="color:#b91c1c">Este módulo requiere JavaScript para abrir los tableros.</p>
+</noscript>
+
+<script>
+  function handleTableroClick(el){
+    try {
+      var tipo   = el.dataset.tipo || '';
+      var nombre = el.dataset.nombre || '';
+      if (!nombre) {
+        alert('Nombre de tablero no disponible.');
+        return;
+      }
+
+      // ✅ Enviamos también la empresa seleccionada
+      var empresa = <%- JSON.stringify(empresaSeleccionada || '') %>;
+      var q = 'nombre=' + encodeURIComponent(nombre) + '&empresa=' + encodeURIComponent(empresa);
+
+      // Rutas según tipo
+      var url = (tipo === 'aad' || tipo === 'embed')
+        ? '/tableros/visor?' + q
+        : '/tableros/html-seguro?' + q;
+
+      // Intentar abrir nueva pestaña
+      var win = window.open(url, '_blank', 'noopener,noreferrer');
+
+      // ⚠️ Si el navegador bloqueó el popup, fallback programático
+      if (!win || win.closed || typeof win.closed === 'undefined') {
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        // Mensaje si no se abrió nada
+        setTimeout(function(){
+          if (document.hasFocus()) {
+            alert('⚠️ El navegador bloqueó la ventana emergente. Habilita pop-ups para este sitio e inténtalo nuevamente.');
+          }
+        }, 300);
+      }
+    } catch (e) {
+      console.error('Error al abrir el tablero:', e);
+      alert('No se pudo abrir el tablero. Intenta nuevamente.');
+    }
+  }
+</script>

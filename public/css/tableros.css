@@ -1,0 +1,84 @@
+/* ==============================
+   🎨 VARIABLES (usa las del layout)
+============================== */
+:root {
+  --powerbi-yellow: #f2c811;
+}
+
+/* ==============================
+   📦 CONTENEDOR GENERAL DE TABLEROS
+============================== */
+.tableros-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 30px;
+  width: 100%;
+}
+
+/* ==============================
+   🧩 TARJETA DE CADA TABLERO
+============================== */
+.card-tablero {
+  background: var(--white);
+  color: var(--black-premium);
+  border-radius: 12px;
+  width: 220px;
+  height: 200px;
+  padding: 20px;
+  box-shadow: 0 4px 8px var(--shadow);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: var(--font-main);
+  text-align: center;
+}
+
+
+.card-tablero:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px var(--shadow);
+}
+
+/* ==============================
+   📊 ICONO DE GRÁFICO
+============================== */
+.card-tablero svg {
+  width: 48px;
+  height: 48px;
+  fill: var(--powerbi-yellow); /* Color Power BI */
+  margin-top: 30px;           /* 🔽 BAJA EL ICONO */
+  margin-bottom: 14px;
+  animation: barAnimation 2s infinite;
+  transform-origin: bottom center;
+}
+
+
+
+/* ==============================
+   📌 TEXTO
+============================== */
+.card-tablero h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--black-premium);
+  margin: 0;
+}
+
+
+
+/* 🎞️ ANIMACIÓN ESTILO BARRAS */
+@keyframes barAnimation {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.5); }
+}
+
+
+.card-tablero {
+  font-family: var(--font-main);
+  ...
+}

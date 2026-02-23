@@ -1,0 +1,58 @@
+:root {
+  /* 🎨 Estilos base para las tarjetas de herramientas */
+  --color-card-bg: #f7f7f9;                  /* Fondo de la tarjeta */
+  --color-card-text: #0b0b0b;                /* Texto de la tarjeta */
+
+  /* 🟢 Color del ícono SVG en el centro */
+  --color-icono-herramienta: #42aa58;        /* Ícono principal de la herramienta */
+
+  /* 🌀 Efecto visual al pasar el mouse */
+  --color-hover-borde: rgba(0, 0, 0, 0.1);   /* Borde/sombra al hacer hover */
+}
+
+.herramientas-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.card-herramienta {
+  background-color: var(--color-card-bg);
+  border-radius: 12px;
+  width: 14em;
+  height: 14em;
+  margin: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 10px 2px var(--color-hover-borde);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.card-herramienta:hover {
+  transform: scale(1.05);
+}
+
+.card-herramienta svg {
+  width: 3em;
+  height: 3em;
+  fill: var(--color-icono-herramienta);
+  margin-bottom: 0.5em;
+}
+
+.card-herramienta h3 {
+  font-size: 1em;
+  color: var(--color-card-text);
+  margin: 0;
+}
+.card-herramienta i {
+  font-size: 2.5em;
+  color: var(--color-icono-herramienta, #42aa58);
+  margin-bottom: 0.5em;
+}
+

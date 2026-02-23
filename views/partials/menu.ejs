@@ -1,0 +1,17 @@
+<div class="brand">
+  <i class="fa-solid fa-chart-column"></i><span>PORTAL BI</span>
+</div>
+
+<nav class="menu">
+  <% if (user.tableros && user.tableros.length > 0) { %>
+    <a href="/tableros" class="menu-item <%= modulo === 'tableros' ? 'active' : '' %>">
+      <i class="fa-solid fa-table-columns"></i><span>Tableros BI</span>
+    </a>
+  <% } %>
+
+  <% if (user.herramientas && user.herramientas.length > 0) { %>
+    <a href="/herramientas" class="menu-item <%= modulo === 'herramientas' ? 'active' : '' %>">
+      <i class="fa-solid fa-screwdriver-wrench"></i><span>Herramientas</span>
+    </a>
+  <% } %>
+</nav>

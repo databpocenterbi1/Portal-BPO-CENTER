@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BPO CENTER - Portal BI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="icon" href="/images/logo-bpo.png" type="image/png" />
+</head>
+
+<body>
+  <div class="login-container">
+    <h1 class="login-title">BPO CENTER - Portal BI</h1>
+    <form class="form-login" method="POST" action="/auth/login">
+      <label class="login__label">Usuario</label>
+      <input name="username" class="login__input" type="text" required />
+      <label class="login__label">Contraseña</label>
+      <input name="password" class="login__input" type="password" required />
+      <button class="login__submit">Ingresar</button>
+
+      <% if (error) { %>
+        <div class="error"><%= error %></div>
+      <% } %>
+    </form>
+    <div class="logo-container">
+      <img class="logo" src="https://www.bpocenter.com.bo/assets/logo-BiUkfOVG.png" alt="Logo" />
+    </div>
+  </div>
+</body>
+</html>

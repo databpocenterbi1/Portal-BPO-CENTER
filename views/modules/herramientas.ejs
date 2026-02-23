@@ -1,0 +1,12 @@
+<div class="herramientas-container">
+  <% if (herramientas.length === 0) { %>
+    <p>No hay herramientas asignadas para tu usuario.</p>
+  <% } else { %>
+    <% herramientas.forEach(h => { %>
+      <div class="card-herramienta" onclick="window.open('<%= h.url %>', '_blank')">
+        <i class="fa-solid fa-briefcase fa-bounce"></i>
+        <h3><%= h.nombre %></h3>
+      </div>
+    <% }); %>
+  <% } %>
+</div>

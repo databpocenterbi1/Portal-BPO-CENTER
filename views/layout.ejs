@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= titulo %> – PORTAL BI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/<%= modulo %>.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="/images/logo-bpo.png" type="image/png" />
+</head>
+
+<body class="home">
+
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-laptop-code"></i><span>PORTAL BI</span>
+    </div>
+    <nav class="menu">
+      <% if (empresas && empresas.length > 0) { %>
+        <div class="menu-item accordion-header <%= modulo === 'tableros' ? 'active' : '' %>" onclick="toggleAccordion('empresasSubmenu')">
+          <i class="fa-solid fa-chart-simple fa-beat"></i>
+          <span>Tableros BI</span>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+
+        <div id="empresasSubmenu" class="submenu <%= modulo === 'tableros' ? 'expanded' : '' %>">
+          <% empresas.forEach(emp => { %>
+            <a href="/tableros?empresa=<%= encodeURIComponent(emp) %>" class="menu-item <%= emp === empresaSeleccionada ? 'active' : '' %>">
+              <i class="fa-solid fa-building"></i><span><%= emp %></span>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (user.herramientas && user.herramientas.length > 0) { %>
+        <a href="/herramientas" class="menu-item <%= modulo === 'herramientas' ? 'active' : '' %>">
+          <i class="fa-solid fa-briefcase fa-beat"></i>
+          <span>Herramientas</span>
+        </a>
+      <% } %>
+    </nav>
+  </aside>
+
+  <!-- PANEL PRINCIPAL -->
+  <div class="panel">
+    <header class="topbar">
+      <div class="topbar-title"><%= titulo %></div>
+      <div class="user-controls">
+        <span><%= user.nombre || 'Usuario' %></span>
+        <a href="/auth/logout" class="btn-logout">Cerrar Sesión</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <%- include('modules/' + modulo) %>
+    </main>
+  </div>
+
+  <script>
+    function toggleAccordion(id) {
+      const submenu = document.getElementById(id);
+      const header = submenu.previousElementSibling;
+      submenu.classList.toggle('expanded');
+      header.classList.toggle('active');
+    }
+
+    // Opcional: auto-expandir si ya estamos en tableros
+    window.addEventListener('DOMContentLoaded', () => {
+      const path = window.location.pathname;
+      if (path.includes('/tableros')) {
+        document.getElementById('empresasSubmenu')?.classList.add('expanded');
+        document.querySelector('.accordion-header')?.classList.add('active');
+      }
+    });
+  </script>
+
+</body>
+</html>

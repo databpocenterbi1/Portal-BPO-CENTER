@@ -1,0 +1,209 @@
+/* VARIABLES DE COLOR Y FUENTE */
+:root {
+  --red-fire: #42aa58;               /* 🎨 Color principal del sistema (fondo menú lateral) */
+  --black-premium: #111;             /* 🖤 Color para destacar elementos activos */
+  --white: #fff;                     /* ⚪ Fondo de panel principal y tarjetas */
+  --gray-light: #f3f4f6;             /* 🩶 Fondo suave del contenido principal */
+  --gray-dark: #374151;              /* ⬛ Texto oscuro secundario */
+  --shadow: rgba(0, 0, 0, 0.2);      /* 🌫️ Sombra de tarjetas, botones, paneles */
+  --font-main: 'Poppins', sans-serif; /* 🔤 Fuente principal (misma que en login) */
+}
+
+/* CUERPO GENERAL */
+body.home {
+  display: flex;
+  height: 100vh;
+  font-family: var(--font-main);
+  background: var(--red-fire); /* Mismo fondo que login */
+}
+
+/* SIDEBAR EXPANDIBLE POR HOVER */
+.sidebar {
+  width: 60px; /* Ancho reducido por defecto */
+  background: var(--red-fire);
+  color: var(--white);
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar:hover {
+  width: 200px; /* Se expande al pasar el mouse */
+}
+
+/* LOGO Y NOMBRE DEL PORTAL */
+.brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.brand span {
+  margin-left: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sidebar:hover .brand span {
+  opacity: 1;
+}
+
+/* MENÚ DE OPCIONES */
+.menu {
+  flex-grow: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  text-decoration: none;
+  padding: 12px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 4px var(--shadow);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.menu-item i {
+  margin-right: 8px;
+  width: 20px;
+  text-align: center;
+}
+.menu-item span {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.sidebar:hover .menu-item span {
+  opacity: 1;
+}
+.menu-item:hover:not(.disabled) {
+  background: rgba(0, 0, 0, .15);
+  transform: translateX(5px);
+}
+
+.menu-item {
+  background: var(--black-premium); /* ✅ Fondo negro elegante por defecto */
+  color: var(--white);
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+
+.menu-item.active {
+  background: var(--black-premium);
+  cursor: default;
+}
+
+.menu-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+
+/* PANEL PRINCIPAL A LA DERECHA */
+.panel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* BARRA SUPERIOR */
+.topbar {
+  background: var(--white);
+  padding: 15px;
+  box-shadow: 0 1px 4px var(--shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.topbar-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #333;
+}
+.user-controls {
+  display: flex;
+  align-items: center;
+}
+.user-controls span {
+  margin-right: 15px;
+  font-weight: 500;
+  color: #333;
+}
+.btn-logout {
+  background: var(--black-premium);
+  color: var(--white);
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 200ms, transform 200ms;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+.btn-logout:hover {
+  background: #333;
+  transform: translateY(-2px);
+}
+
+/* CONTENIDO PRINCIPAL */
+.main {
+  background: var(--gray-light);
+  flex-grow: 1;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.home-welcome {
+  text-align: center;
+  color: var(--black-premium);
+  max-width: 500px;
+  margin: auto;
+}
+.submenu {
+  margin-left: 10px;
+}
+.submenu .menu-item {
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.85rem;
+}
+.submenu .menu-item.active {
+  background: var(--black-premium);
+}
+
+.accordion-header {
+  cursor: pointer;
+  justify-content: space-between;
+  position: relative;
+}
+
+.accordion-header .toggle-icon {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+  padding-left: 10px;
+}
+
+.submenu.expanded {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Rotar la flechita cuando esté activo */
+.accordion-header.active .toggle-icon {
+  transform: rotate(180deg);
+}
+

@@ -1,0 +1,15 @@
+﻿# Node
+node_modules/
+npm-debug.log
+package-lock.json
+
+# Configuración sensible
+.env
+shared/credentials.json
+
+# Logs
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
